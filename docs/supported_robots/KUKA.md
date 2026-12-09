@@ -15,12 +15,12 @@ There should already exist an interface named Windows interface. For example:
 * Default gateway: `xxx.xxx.xxx.xxx`
 * Windows interface checkbox should be checked.
 
-Adjust the IP address too `10.28.23.240` for everything to work out of the box.
-If you want to use differnet IP, make sure to add IP in the same range on X12 interface of CtrlX Core device and update the address in file `b_ctrldbox_EkiKSSinterface.xml` before data are copied to KUKA controller. For KUKA KSS version `>= v8.5` use `workspaces/kuka/KSS_above_v8.5/Config/User/Common/EthernetKRL/` and for KSS version `< v8.5` use `workspaces/kuka/KSS_under_v8.5/Config/User/Common/EthernetKRL/`
+Adjust the IP address to `10.28.23.240` for everything to work out of the box.
+If you want to use a different IP, make sure to add IP in the same range on X12 interface of CtrlX Core device and update the address in file `b_ctrldbox_EkiKSSinterface.xml` before data are copied to KUKA controller. For KUKA KSS version `>= v8.5` use `workspaces/kuka/KSS_above_v8.5/Config/User/Common/EthernetKRL/` and for KSS version `< v8.5` use `workspaces/kuka/KSS_under_v8.5/Config/User/Common/EthernetKRL/`
 
 <p align="center">
 <img src="../assets/kuka/version_KRC5.jpg" alt="KUKA KRC version to know which configuration to install." width="60%">
-</p>_
+</p>
 
 1. On the teach pendant, navigate to `Start-up > Network configuration -> Add interface`.
 
@@ -30,7 +30,7 @@ If you want to use differnet IP, make sure to add IP in the same range on X12 in
 
   * **Address type:** Select Mixed IP address. This automatically creates the necessary real-time receive tasks.
 
-  * **IP address**: Assign a static IP on the same subnet as CtrlX CORE device. For example `10.23.23.201` if the default b»controlled box real-time interface [is configured for `10.23.23.28`](workspaces/kuka/KSS_above_v8.5/Config/User/Common/SensorInterface/b_ctrldbox_rsi_eth.xml).
+  * **IP address**: Assign a static IP on the same subnet as CtrlX CORE device. For example `10.23.23.201` if the default b»controlled box real-time interface [is configured for `10.23.23.28`](../../workspaces/kuka/KSS_above_v8.5/Config/User/Common/SensorInterface/b_ctrldbox_rsi_eth.xml).
 
   * **Subnet mask:** `255.255.255.0.`
 

@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 REM ============================================
-REM KUKA KSSv8.6 Deployment Script
+REM KUKA KSS >= 8.5 Deployment Script
 REM ============================================
 
 REM ============================================
@@ -10,7 +10,7 @@ REM RSI CONFIGURATION SELECTION
 REM ============================================
 echo.
 echo ============================================
-echo KUKA KSSv8.6 b_ctrldbox Deployment
+echo KUKA KSS >= 8.5 b_ctrldbox Deployment
 echo ============================================
 echo.
 echo Select RSI configuration:

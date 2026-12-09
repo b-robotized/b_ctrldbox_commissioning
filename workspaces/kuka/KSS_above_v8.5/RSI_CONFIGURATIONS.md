@@ -1,6 +1,6 @@
 # RSI Configuration Options
 
-This document describes the different RSI configuration options available in the KSSv8.6 deployment.
+This document describes the different RSI configuration options available in the KSS >= 8.5 deployment.
 
 ## Overview
 
@@ -143,7 +143,7 @@ When you run `deploy.bat`, you'll be prompted to select the configuration:
 
 ```
 ============================================
-KUKA KSSv8.6 b_ctrldbox Deployment
+KUKA KSS >= 8.5 b_ctrldbox Deployment
 ============================================
 
 Select RSI configuration:

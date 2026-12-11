@@ -13,7 +13,7 @@
 # See https://github.com/pre-commit/pre-commit
 
 # files that should be ignored globally
-exclude: ^workspaces/kuka/KSSv8\.6/
+exclude: ^workspaces/kuka/kss_deployment/
 
 
 repos:

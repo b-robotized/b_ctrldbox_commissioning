@@ -1,0 +1,74 @@
+/**:
+  ros__parameters:
+    robot_description_planning:
+      joint_limits:
+        left_fr3_joint1:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 15.0
+        left_fr3_joint2:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 7.5
+        left_fr3_joint3:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 10.0
+        left_fr3_joint4:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 12.5
+        left_fr3_joint5:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 15.0
+        left_fr3_joint6:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 20.0
+        left_fr3_joint7:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 20.0
+        right_fr3_joint1:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 15.0
+        right_fr3_joint2:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 7.5
+        right_fr3_joint3:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 10.0
+        right_fr3_joint4:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 12.5
+        right_fr3_joint5:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 15.0
+        right_fr3_joint6:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 20.0
+        right_fr3_joint7:
+          has_velocity_limits: true
+          max_velocity: 2.5
+          has_acceleration_limits: true
+          max_acceleration: 20.0

@@ -2,6 +2,9 @@
 
 For help with issues, refer to [Troubleshooting](#troubleshooting) at the end of this file.
 
+> You can also do all steps of this guide from your PC over the REST API, including the system app update: see [SETUP_CTRLX_REMOTE.md](SETUP_CTRLX_REMOTE.md).
+> The apps and versions that every box needs are in [REQUIRED_SNAPS.md](REQUIRED_SNAPS.md).
+
 ## 1. Network Connection
 
 1. Power on the ctrlX CORE device.
@@ -28,6 +31,8 @@ Tip: For a general introduction to the ctrlX OS interface, see the official [Rex
 3. Go to the `IPv4` tab and add as additional IP address `192.168.28.28` with subnet mask `255.255.255.0`.
 4. To validate the connection, navigate to `Settings > Network Diagnostics` and ping your robot.
 
+> Need to reach the robot's own configuration/engineering interface (e.g. WorkVisual, smartHMI, iiQWorks.Sim) from your engineering PC, not just ROS 2? See [SETUP_ENGINEERING_ACCESS.md](SETUP_ENGINEERING_ACCESS.md) for setting up routing through the Firewall App.
+
 ### 1.2 Configure Robot Network Interface
 ***IMPORTANT:*** Section is only applicable if you did not get the device directly from b»robotized.
 
@@ -38,7 +43,7 @@ Ensure the robot is powered on and connected. Then:
 2. Select the Ethernet port connected to your robot. (Recommended: `XF12`)
 3. Go to the `IPv4` tab and set a static IP address that is on the same subnet as your robot.
 
-Recommened and default address is `10.23.23.28` with subnet mask `255.255.255.0`. _Note that if you got the device from b»robotized, there is a dedicated IP address for it - check the manual for more informations._
+Recommended and default address is `10.23.23.28` with subnet mask `255.255.255.0`. _Note that if you got the device from b»robotized, there is a dedicated IP address for it - check the manual for more information._
 
 ### 1.3 Validate connections
 To validate either robot or PC connection, navigate to `Settings > Network Diagnostics` and ping your robot.
@@ -54,6 +59,20 @@ To validate either robot or PC connection, navigate to `Settings > Network Diagn
 
 4. Upload the Snap file and click `Install`. The app will start automatically.
 
+5. After an update of `b-controlled-box-rt-jazzy` (a new version over an installed one), restart the device (see [Restarting the ctrlX CORE](#restarting-the-ctrlx-core)).
+   Without the restart, the new version can fail to start.
+   An update does not change your configuration files in the active configuration (`b-controlled-box/`); it adds only new default files that are missing.
+
+### Install Zenoh app
+
+b»controlled box uses **zenoh** as ROS 2 middleware, so install the **zenoh router app** as well. The `jazzy` snap is [available here](https://cloud.b-robotized.com/s/XBSLmK3Cms9sW85).
+Install the apps in this order: `ros2-base-jazzy`, `zenohd-router-jazzy-binary`, `b-controlled-box-rt-jazzy`, `b-controlled-box-ui-jazzy` (see [REQUIRED_SNAPS.md](REQUIRED_SNAPS.md)).
+
+b»controlled box uses **zenoh** as the middleware of choice due problems which DDS introduces with UDP multicast for discovery and transport, as well as its opaque and arcane configuration options.
+
+We encourage you to try out zenoh for your workspace.
+To easily transition to zenoh, check out our [zenoh setup guide](./SETUP_ZENOH.md).
+
 ## 4. Understanding Operation Modes
 
 The ctrlX OS has three key modes that manage the lifecycle of real-time applications.
@@ -68,7 +87,7 @@ b»Controlled Box controller manager responds to these modes to ensure safe oper
 * **SETUP**: A real-time guaranteed mode for setting up the robot scenario.
   * all hardware interfaces can be active. Controllers that do not claim command interfaces can be active
 
-* **OPERATIONAL**: The full real-time production mode. 
+* **OPERATIONAL**: The full real-time production mode.
   * all hardware interfaces and controllers can be active and the system is ready to control the robot.
 
 
@@ -87,9 +106,22 @@ You can configure the cycle time of this callable to match your robot's communic
 ***Important: Any changes made to the scheduler settings will only be applied to the control bundle after the device transitions from SERVICE mode to SETUP mode.***
 
 
-## 6. Add app License - TBA
+## 6. Set time and NTP
+
+1. Navigate to `Settings > Date & Time`.
+2. Select the time zone of the site.
+3. Switch on time synchronization and add the NTP servers: the ROS 2 PC and the commissioning container on the `XF10` network (default `192.168.28.201` and `192.168.28.202`, see [SETUP_NTP_SERVER.md](SETUP_NTP_SERVER.md)), and a public server (for example `ntp.ubuntu.com`) as fallback.
+4. Check that the device shows the time as synchronized.
+
+## 7. Add app License - TBA
 
 For now, official licensing is to be implemented
+
+## 8. Backup
+
+Make a full backup after commissioning and after every change, and keep it in a folder that you control.
+See [BACKUP_AND_TRANSFER.md](BACKUP_AND_TRANSFER.md).
+To move the application to another ctrlX CORE, see [MOVE_TO_ANOTHER_BOX.md](MOVE_TO_ANOTHER_BOX.md).
 
 # Troubleshooting
 

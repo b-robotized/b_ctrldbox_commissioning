@@ -1,0 +1,36 @@
+# Example command to transition states:
+#
+# ros2 action send_goal --feedback /foreman/set_profile foreman_msgs/action/SetProfile "{profile: 'inactive'}"
+#
+
+hardware:
+  - FrankaHardwareInterface
+
+controllers:
+  fr3_joint_trajectory_controller:
+    requires: [FrankaHardwareInterface, active]
+  joint_state_broadcaster:
+    requires: [FrankaHardwareInterface, inactive]
+
+profiles:
+
+  unconfigured:
+    controllers:
+      fr3_joint_trajectory_controller: unconfigured
+      joint_state_broadcaster: unconfigured
+    hardware:
+      FrankaHardwareInterface: unconfigured
+
+  inactive:
+    controllers:
+      fr3_joint_trajectory_controller: inactive
+      joint_state_broadcaster: active
+    hardware:
+      FrankaHardwareInterface: inactive
+
+  active:
+    controllers:
+      fr3_joint_trajectory_controller: active
+      joint_state_broadcaster: active
+    hardware:
+      FrankaHardwareInterface: active

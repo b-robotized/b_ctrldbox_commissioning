@@ -1,0 +1,39 @@
+<!--
+  Copyright (c) 2025, b-robotized Group
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Source of this file is https://github.com/b-robotized/ros_team_workspace repository.
+
+  Author: Dr. Denis
+-->
+<launch>
+  <arg name="start_rviz" default="false" description="Launch RViz visualization?"/>
+
+  <arg name="configuration_package" default="b_robotized_franka_demo" description="The ROS package where we find the configuration files."/>
+
+  <let name="controllers_yaml_dir" value="$(find-pkg-share b_robotized_franka_demo)/config"/>
+  <node pkg="controller_manager" exec="ros2_control_node" name="b_controlled_box_cm" cwd="$(var controllers_yaml_dir)" output="both">
+    <param from="$(var controllers_yaml_dir)/scenario_controllers_mock.yaml"/>
+  </node>
+
+  <include file="$(find-pkg-share $(var configuration_package))/launch/franka_dual_arm_bringup.launch.xml">
+    <arg name="robot_1_ros2_control_hardware_type" value="mock"/>
+    <arg name="robot_2_ros2_control_hardware_type" value="mock"/>
+    <arg name="robot_1_is_async" value="false"/>
+    <arg name="robot_2_is_async" value="false"/>
+  </include>
+
+  <node if="$(var start_rviz)" pkg="rviz2" exec="rviz2" name="rviz2" output="both" args="-d $(find-pkg-share $(var configuration_package))/config/franka_dual_arm.rviz --ros-args --log-level fatal"/>
+
+</launch>

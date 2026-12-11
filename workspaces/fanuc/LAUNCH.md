@@ -1,15 +1,15 @@
 
 # FANUC ROS 2 Startup Procedure
 
-This guide outlines the steps to launch the Kuka KRC4 driver, spawn the necessary controllers, and activate the system for operation.
+This guide outlines the steps to launch the Fanuc driver, spawn the necessary controllers, and activate the system for operation.
 
 
 ### Step 0: Observe controller manager activity
 
 In one terminal output the `activity` topic of the controller manager to observe the internal states of the system:
-   ```
-   ros2 topic echo /b_controlled_box_cm/activity
-   ```
+```bash
+ros2 topic echo /b_controlled_box_cm/activity
+```
 
 ## Mock test
 In one terminal, launch the controller manager:
@@ -51,7 +51,7 @@ In third terminal activate the hardware interface. For this, make sure you're in
 Then, activate controllers:
 ```bash
 ./activate_controllers.sh
-``` 
+```
 
 ### Step 4: Run MoveIt
 
@@ -78,4 +78,3 @@ It is possible to activate/deactivate more than one controllers in the same comm
 ### Connection issues when trying to set the robot to `inactive` state.
 Make sure that the IP addresses are set correctly and you can ping the robot.
 To ping it choose `Setting` » `Network Diagnostics` » `Ping` on the ctrlX CORE and enter the address of the robot controller in the `Address` filed.
-

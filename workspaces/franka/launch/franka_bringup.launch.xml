@@ -1,0 +1,65 @@
+<!--
+  Copyright (c) 2025, b-robotized Group
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Source of this file is https://github.com/b-robotized/ros_team_workspace repository.
+
+  Author: Dr. Denis
+-->
+
+<launch>
+  <arg name="arm_prefix" default="" description="Prefix before the robot type: names &lt;arm_prefix&gt;fr3_joint1."/>
+  <arg name="robot_ip" default="10.42.0.203" description="IP address of the robot."/>
+  <arg name="ros2_control_hardware_type" default="real" description="mock/real"/>
+
+  <arg name="configuration_package" default="b_robotized_franka_demo" description="Description package with robot URDF/xacro files. Usually not set, it enables use of a custom description."/>
+  <arg name="description_file" default="franka" description="URDF/XACRO description file with the robot."/>
+  <let name="cm_name" value="b_controlled_box_cm"/>
+  <let name="controllers_yaml_dir" value="$(find-pkg-share b_robotized_franka_demo)/config"/>
+
+  <arg name="is_async" default="true" description="Run Franka driver in a separate thread (Necessary for real robot control)"/>
+  <arg name="cpu_affinity" default="[2,3]" description="Pin Franka driver to RT cores (cores 2,3 on CtrlX)"/>
+  <arg name="thread_priority" default="70" description="Set Franka Driver Priority"/>
+  <arg name="scheduling_policy" default="slave" description="Franka Driver scheduling polic. Slave - wait on robot signal to start read/write"/>
+
+  <!-- DESCRIPTION -->
+  <include file="$(find-pkg-share b_robotized_franka_demo)/launch/franka_description.launch.xml">
+    <arg name="arm_prefix" value="$(var arm_prefix)"/>
+    <arg name="robot_ip" value="$(var robot_ip)"/>
+    <arg name="ros2_control_hardware_type" value="$(var ros2_control_hardware_type)"/>
+    <arg name="configuration_package" value="$(var configuration_package)"/>
+    <arg name="description_file" value="$(var description_file)"/>
+    <arg name="is_async" value="$(var is_async)"/>
+    <arg name="cpu_affinity" value="$(var cpu_affinity)"/>
+    <arg name="thread_priority" value="$(var thread_priority)"/>
+    <arg name="scheduling_policy" value="$(var scheduling_policy)"/>
+  </include>
+
+  <!-- CONTROLLERS -->
+  <let name="controllers_file" value="scenario_controllers.yaml" if="$(equals $(var ros2_control_hardware_type) real)" />
+  <let name="controllers_file" value="scenario_controllers_mock.yaml" if="$(equals $(var ros2_control_hardware_type) mock)" />
+  <node pkg="controller_manager" exec="spawner" name="jsb_spawner" cwd="$(var controllers_yaml_dir)" output="screen"
+        args="joint_state_broadcaster -c $(var cm_name) -p $(var controllers_file) --inactive"/>
+  <node pkg="controller_manager" exec="spawner" name="fr3_joint_trajectory_controller_spawner" cwd="$(var controllers_yaml_dir)" output="screen"
+        args="fr3_joint_trajectory_controller -c $(var cm_name) -p $(var controllers_file) --inactive"/>
+
+
+  <!-- FOREMAN -->
+  <let name="foreman_config_path" value="$(find-pkg-share $(var configuration_package))/config/foreman/franka.yaml"/>
+  <node name="foreman" pkg="foreman" exec="foreman_node" cwd="$(var controllers_yaml_dir)" output="screen">
+    <param name="config_path" value="$(var foreman_config_path)"/>
+    <param name="controller_manager" value="$(var cm_name)"/>
+  </node>
+
+</launch>

@@ -1,45 +1,34 @@
 #!/bin/bash
 set -e
+source ./common.sh
 
-# Some validation
-if ls *.env 1> /dev/null 2>&1; then
-  ENV_FILE=$(find *.env)
-  source <(grep -v '^#' $ENV_FILE)
+# ---------------------------------------------------------------------------
+# Image resolution: prefer a locally available image, pull only if missing.
+# ---------------------------------------------------------------------------
+if [[ "$(docker images -q ${IMAGE_URL_FULL} 2> /dev/null)" == "" ]]; then
+  echo "Image '${IMAGE_URL_FULL}' not found locally. Pulling from registry..."
+
+  if [ "$USE_PRIVATE_REGISTRY" = "true" ]; then
+    echo "NOTE: You are using a private registry. Make sure you have authenticated first:"
+    echo "  echo \"<deploy-token>\" | docker login code.b-robotized.com:5050 -u ctrlx --password-stdin"
+    echo ""
+  fi
+
+  docker pull ${IMAGE_URL_FULL}
 else
-  echo "ERROR: Configuration file '*.env' not found."
-  echo "Please copy 'commissioning.env.example' to '*.env' and fill in your details."
-  exit 1
+  echo "Image '${IMAGE_URL_FULL}' found locally. Using the local image (skipping pull)."
 fi
 
-if [ -z "$HOST_NETWORK_INTERFACE" ]; then
-    echo "ERROR: HOST_NETWORK_INTERFACE is not set in your .env file."
-    echo "Please define the HOST_NETWORK_INTERFACE variable."
-    echo "This is the network interface on your computer that is connected to the 192.168.28.x network."
-    echo "Run 'ip addr' in your terminal to find this. Look for an interface with an IP in that range."
-    exit 1
-fi
+# Re-tag the image to a uniform local name used by docker-compose.
+docker tag ${IMAGE_URL_FULL} ${IMAGE_TAG_FINAL}
 
-if [ -z "$IMAGE_REGISTRY_URL" ]; then
-    echo "ERROR: IMAGE_REGISTRY_URL is missing in your .env file."
-    exit 1
-fi
-
-# Pull image on first start
-if [[ "$(docker images -q ${IMAGE_TAG_FULL} 2> /dev/null)" == "" ]]; then
-  echo "Image '${IMAGE_TAG_FULL}' not found locally. Pulling from registry..."
-
-  # Login to the private registry using the credentials from the .env file
-  docker login ${IMAGE_REGISTRY_URL}
-
-  docker pull ${IMAGE_TAG_FULL}
-else
-  echo "Image '${IMAGE_TAG_FULL}' found locally. Skipping pull."
-fi
-
-# start the container
 echo "Starting the ROS container environment..."
-echo ".env file: $ENV_FILE"
-docker compose --env-file $ENV_FILE up -d 
+echo "  From URL:      $IMAGE_URL_FULL"
+echo "  .env file:     $ENV_FILE"
+echo "  Re-tagged to:  $IMAGE_TAG_FINAL"
+echo "  Container:     $CONTAINER_NAME"
+docker compose --env-file $ENV_FILE up -d
 
-echo "✅ Environment is up and running!"
-echo "To access the container shell, run enter.sh script!"
+echo ""
+echo "Environment is up and running!"
+echo "To access the container shell, run: ./enter.sh"

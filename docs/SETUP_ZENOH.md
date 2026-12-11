@@ -137,7 +137,8 @@ From here on, ensure in one terminal that you have `ros2 run rmw_zenoh_cpp rmw_z
 
 ## 5. Zenoh router on the b»controlled box
 
-The app `zenohd-router-jazzy-binary` (from 1.8.0) runs the router on the device.
+The app `zenohd-router-jazzy-binary` runs the router on the device.
+This section applies to router 1.8.0 and newer (e.g. 1.10.1): the listen setup is the same.
 Source and details: [`b_controlled_box_support_apps`](https://code.b-robotized.com/b-controlled-box/b_controlled_box_support_apps), README, section "Zenoh router".
 
 ### Files
@@ -179,4 +180,4 @@ Change the files, then restart the device.
 - Other subnet or preferred address: keep `XF10_ADDRESS` and change the variables in `zenoh_router.env`.
 
 Files of router releases up to 1.0 listen on all addresses (`tcp/[::]:7447`).
-After an update to 1.8.0, replace the `listen` endpoints with the ones above, or delete the file before the update.
+After an update to 1.8.0 or newer, replace the `listen` endpoints with the ones above, or delete the file before the update.

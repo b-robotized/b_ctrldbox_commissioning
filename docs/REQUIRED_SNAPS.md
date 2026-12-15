@@ -52,7 +52,7 @@ These apps are installed on every b»controlled box and kept in the App Storage 
 | Zenoh router | `zenohd-router-jazzy-binary` | 1.8.0 or newer (same Zenoh version as `rmw_zenoh_cpp` in `b-controlled-box-rt-jazzy`) | Yes; b»controlled box uses Zenoh, see [SETUP_ZENOH.md](SETUP_ZENOH.md) |
 | b»controlled box RT | `b-controlled-box-rt-jazzy` | project build | Yes |
 | b»controlled box UI | `b-controlled-box-ui-jazzy` | 1.3.0 (newest build) | Yes |
-| Robot-specific apps | e.g. `ur-tool-communication-node`, `b-controlled-box-franka-gripper` | per robot | Only for that robot |
+| Robot-specific apps | e.g. `ur-tool-communication-node`, `b-controlled-box-franka-gripper` | per robot | Only for that robot; `ur-tool-communication-node` needs a URCap on the robot, see [UR.md](supported_robots/UR.md#tool-communication-rs-485) |
 
 These apps are not signed by Bosch Rexroth.
 Allow "installation from unknown sources" before you install them.

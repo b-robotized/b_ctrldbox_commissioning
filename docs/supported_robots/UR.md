@@ -18,6 +18,32 @@ After that follow the [official manual for the robot setup](https://docs.univers
 Set the payload mass and center of gravity on the pendant, for example with `Installation -> General -> Payload -> Payload Estimation`.
 Force and torque control need this step. The robot controller uses this payload to compensate gravity.
 
+## Tool communication (RS-485)
+
+The app `ur-tool-communication-node-<distro>` (for example `ur-tool-communication-node-jazzy`) gives the ctrlX CORE access to the RS-485 interface of the tool flange, for example for a gripper.
+It connects to TCP port `54321` of the robot and creates the serial device `/tmp/ttyUR`.
+
+The robot forwards the RS-485 interface to this port only with the ToolComm Forwarder URCap. Install the URCap of your PolyScope version:
+
+| PolyScope | URCap | File |
+|---|---|---|
+| PolyScope 5 (e-Series, UR Series) | [Universal_Robots_ToolComm_Forwarder_URCap](https://github.com/UniversalRobots/Universal_Robots_ToolComm_Forwarder_URCap/releases) | `rs485-1.0.urcap` |
+| PolyScope X | [Universal_Robots_ToolComm_Forwarder_URCapX](https://github.com/UniversalRobots/Universal_Robots_ToolComm_Forwarder_URCapX/releases) | `tool-comm-forwarder-1.0.0.urcapx` |
+
+- PolyScope 5: install the URCap as described in its README, then start its daemon. On some versions port `54321` is disabled: open `Hamburger Menu -> Settings -> Security -> General` and check that port `54321` is not disabled in the fields under `Inbound Connections`.
+- PolyScope X: install the URCapX on the teach pendant. Then enable the tool forwarding explicitly in the URCapX (see its README).
+
+Configure the app in `b-controlled-box-nrt/ur-tool-communication-node.env` of the active configuration:
+
+```
+ROBOT_IP="10.23.23.1"
+TCP_PORT="54321"
+DEVICE_NAME="/tmp/ttyUR"
+```
+
+If the robot has no URCap or the tool uses no RS-485, do not install the app, or disable it (`Settings -> Apps`, the ctrlX CORE must be in SERVICE mode).
+Without the URCap the app cannot connect: it restarts every 15 s and writes `Cannot reach <robot IP>:54321` to the logbook.
+
 ## Force and torque control
 
 Torque control needs PolyScope 5.23.0 or newer, and friction scales need 5.25.1 or newer.

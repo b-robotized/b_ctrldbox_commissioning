@@ -3,9 +3,11 @@ set -e
 source ./common.sh "$@"
 
 # ---------------------------------------------------------------------------
-# Image resolution. Tags that move to each new image or release (*-latest, latest,
-# <major>.<minor>.x[-<distro>]) are pulled on each start; without network the
-# local image is used. Other tags: prefer a local image, pull only if missing.
+# Image resolution.
+# - Tags that move with new images (*-latest, latest, <major>.<minor>.x[-<distro>]):
+#   pull, then pin the digest in the .env file (VERSION_TAG=<tag>@sha256:<digest>).
+#   The next starts use this image. To update, run './start.sh <tag>' again.
+# - Other tags and pinned images: prefer the local image, pull only if missing.
 # ---------------------------------------------------------------------------
 if [ "$USE_PRIVATE_REGISTRY" = "true" ]; then
   echo "NOTE: You are using a private registry. Make sure you have authenticated first:"
@@ -13,17 +15,26 @@ if [ "$USE_PRIVATE_REGISTRY" = "true" ]; then
   echo ""
 fi
 
-IMAGE_LOCAL=$(docker images -q "${IMAGE_URL_FULL}" 2> /dev/null)
-if [[ "$VERSION_TAG" == latest || "$VERSION_TAG" == *-latest || "$VERSION_TAG" =~ ^[0-9]+\.[0-9]+\.x(-[a-z]+)?$ ]]; then
-  echo "Image tag '${VERSION_TAG}' changes with each release. Pulling '${IMAGE_URL_FULL}'..."
-  if ! docker pull "${IMAGE_URL_FULL}"; then
-    if [ -z "$IMAGE_LOCAL" ]; then
-      echo "ERROR: Cannot pull '${IMAGE_URL_FULL}' and there is no local image."
-      exit 1
-    fi
-    echo "WARNING: Pull failed. Using the local image '${IMAGE_URL_FULL}'."
+if [[ -z "$IMAGE_DIGEST" && ( "$VERSION_TAG" == latest || "$VERSION_TAG" == *-latest || "$VERSION_TAG" =~ ^[0-9]+\.[0-9]+\.x(-[a-z]+)?$ ) ]]; then
+  echo "Image tag '${VERSION_TAG}' changes with new images. Pulling '${IMAGE_URL_FULL}'..."
+  docker pull "${IMAGE_URL_FULL}"
+  DIGEST=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "${IMAGE_URL_FULL}" \
+    | sed -n "s|^${IMAGE_REPO}@||p" | head -n 1)
+  if [ -z "$DIGEST" ]; then
+    echo "ERROR: Cannot read the digest of '${IMAGE_URL_FULL}'."
+    exit 1
   fi
-elif [ -z "$IMAGE_LOCAL" ]; then
+  PINNED="${VERSION_TAG}@${DIGEST}"
+  if grep -q '^VERSION_TAG=' "$ENV_FILE"; then
+    sed -i "s|^VERSION_TAG=.*|VERSION_TAG=${PINNED}|" "$ENV_FILE"
+  else
+    echo "VERSION_TAG=${PINNED}" >> "$ENV_FILE"
+  fi
+  echo "Pinned the image in ${ENV_FILE}: VERSION_TAG=${PINNED}"
+  echo "To update the image later, run: ./start.sh ${VERSION_TAG}"
+  # shellcheck source=/dev/null
+  source ./common.sh "$PINNED"
+elif ! docker image inspect "${IMAGE_URL_FULL}" > /dev/null 2>&1; then
   echo "Image '${IMAGE_URL_FULL}' not found locally. Pulling from registry..."
   docker pull "${IMAGE_URL_FULL}"
 else

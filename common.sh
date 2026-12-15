@@ -34,6 +34,8 @@ fi
 #   lyrical-latest, <major>.<minor>.x-lyrical,     ROS 2 Lyrical, e.g. 2.3.x-lyrical,
 #   <release>-lyrical                              2.3.0-4.x-lyrical
 # The image version must match the version of the b»controlled box apps on the ctrlX CORE.
+# start.sh pins a tag that moves with new images to its digest in the .env file, e.g.
+# VERSION_TAG=jazzy-latest@sha256:<digest>. Then the image does not change by itself.
 export VERSION_TAG=${1:-${VERSION_TAG:-jazzy-latest}}
 
 # --- Determine the container registry URL ---
@@ -49,12 +51,21 @@ IMAGE_REGISTRY_URL_PRIVATE="code.b-robotized.com:5050/b-controlled-box/releases"
 
 if [ "$USE_PRIVATE_REGISTRY" = "true" ]; then
   export IMAGE_NAME=${ROBOT_TYPE}-commission
-  export IMAGE_URL_FULL=${IMAGE_REGISTRY_URL_PRIVATE}/${IMAGE_NAME}:${VERSION_TAG}
+  export IMAGE_REPO=${IMAGE_REGISTRY_URL_PRIVATE}/${IMAGE_NAME}
 else
   export IMAGE_NAME=b-controlled-box-commissioning
-  export IMAGE_URL_FULL=${IMAGE_PUBLIC}:${VERSION_TAG}
+  export IMAGE_REPO=${IMAGE_PUBLIC}
 fi
-export IMAGE_TAG_FINAL=b-robotized/${IMAGE_NAME}:${VERSION_TAG}
+if [[ "$VERSION_TAG" == *@sha256:* ]]; then
+  # Pinned image: <tag>@sha256:<digest>
+  export IMAGE_DIGEST=${VERSION_TAG#*@}
+  export IMAGE_URL_FULL=${IMAGE_REPO}@${IMAGE_DIGEST}
+  export IMAGE_TAG_FINAL=b-robotized/${IMAGE_NAME}:${VERSION_TAG%%@*}-${IMAGE_DIGEST:7:12}
+else
+  export IMAGE_DIGEST=
+  export IMAGE_URL_FULL=${IMAGE_REPO}:${VERSION_TAG}
+  export IMAGE_TAG_FINAL=b-robotized/${IMAGE_NAME}:${VERSION_TAG}
+fi
 
 if [ -z "$CONTAINER_NAME" ]; then
     export CONTAINER_NAME=b-robotized-${ROBOT_TYPE}-commission

@@ -24,7 +24,7 @@ All configuration is done through a single `.env` file. Copy `comissioning.env.e
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `ROBOT_TYPE` | Yes | `ur` | Your robot. Sets the default container name and, with a private registry, the image name. The public image has the packages of all robots. Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`, `franka`. |
-| `VERSION_TAG` | No | `jazzy-latest` | Image version tag. It must match the version of the b»controlled box apps on the ctrlX CORE. The argument of `./start.sh` overrides it. See [Image tags](#image-tags). |
+| `VERSION_TAG` | No | `jazzy-latest` | Image version tag. `start.sh` pins a moving tag with its digest (`<tag>@sha256:<digest>`). It must match the version of the b»controlled box apps on the ctrlX CORE. The argument of `./start.sh` overrides it. See [Image tags](#image-tags). |
 | `HOST_NETWORK_INTERFACE` | Yes | _(empty)_ | The network interface on your PC connected to the `192.168.28.x` network. Use `ip addr` to find it. |
 | `CONTAINER_MACVLAN_IP` | Yes | `192.168.28.202` | Static IP assigned to the container on the macvlan network. |
 | `CONTAINER_NAME` | No | _(auto)_ | Override the container name. Defaults to `b-robotized-<ROBOT_TYPE>-commission`. |
@@ -60,8 +60,9 @@ Use the ROS 2 distribution and the version of the b»controlled box apps on your
 
 1. Configure your `.env` file with the correct `ROBOT_TYPE`. Set `VERSION_TAG` or leave it empty for `jazzy-latest`.
 2. Run `./start.sh`, or `./start.sh <tag>` for another image version (e.g. `./start.sh lyrical-latest`).
-   - Tags that change with each new image or release (`jazzy-latest`, `lyrical-latest`, `latest`, `<major>.<minor>.x`, `<major>.<minor>.x-lyrical`) are pulled on each start. Without network, the local image is used.
+   - Tags that change with new images or releases (`jazzy-latest`, `lyrical-latest`, `latest`, `<major>.<minor>.x`, `<major>.<minor>.x-lyrical`): `start.sh` pulls the image and pins it in the `.env` file with its digest, e.g. `VERSION_TAG=jazzy-latest@sha256:<digest>`. The next starts use this image, also when a newer image exists. So the version does not change by itself.
    - Other tags are pulled only on the first run. Then the local image is used.
+   - To update a pinned image, run `./start.sh <tag>`, e.g. `./start.sh jazzy-latest`. It pulls the newest image and pins it.
 3. Run `./enter.sh` to open a shell in the container.
 4. Run `./stop.sh` when finished.
 
@@ -167,7 +168,9 @@ echo "<deploy-token>" | docker login code.b-robotized.com:5050 -u ctrlx --passwo
 
 ### I want to force a fresh pull of the image
 
-Remove the cached local image first:
+For a moving tag, run `./start.sh <tag>` (e.g. `./start.sh jazzy-latest`): it pulls the newest image and pins it.
+
+For other tags, remove the cached local image first:
 ```bash
 docker rmi <IMAGE_URL_FULL>
 ```

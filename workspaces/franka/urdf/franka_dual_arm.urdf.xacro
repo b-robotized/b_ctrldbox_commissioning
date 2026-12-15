@@ -8,7 +8,7 @@
     <xacro:arg name="robot_1_ip" default="10.42.0.203"/>
     <xacro:arg name="robot_1_mock_sensor_commands" default="true" />
     <xacro:arg name="robot_1_is_async" default="true" />
-    <xacro:arg name="robot_1_scheduling_policy" default="slave" />
+    <xacro:arg name="robot_1_scheduling_policy" default="self_paced" />
     <xacro:arg name="robot_1_thread_priority" default="70" />
     <xacro:arg name="robot_1_cpu_affinity" default="[2,3]" />
 
@@ -18,7 +18,7 @@
     <xacro:arg name="robot_2_ip" default="10.42.0.204"/>
     <xacro:arg name="robot_2_mock_sensor_commands" default="true" />
     <xacro:arg name="robot_2_is_async" default="true" />
-    <xacro:arg name="robot_2_scheduling_policy" default="slave" />
+    <xacro:arg name="robot_2_scheduling_policy" default="self_paced" />
     <xacro:arg name="robot_2_thread_priority" default="70" />
     <xacro:arg name="robot_2_cpu_affinity" default="[2,3]" />
 

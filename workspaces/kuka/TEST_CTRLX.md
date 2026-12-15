@@ -90,7 +90,7 @@ manager `/b_controlled_box_cm` and starts the `robot_manager` lifecycle node.
 | `read_robot_status` | adds the `robot_status` sensor (program state, speed scaling) |
 | `read_cartesian_pose` | adds the actual TCP pose and spawns `cartesian_pose_broadcaster` |
 | `read_cartesian_setpoint` | adds the setpoint TCP pose and spawns `cartesian_setpoint_broadcaster` |
-| `is_async` | runs the hardware asynchronously, scheduled as `slave` on the ctrlX |
+| `is_async` | runs the hardware asynchronously, scheduled as `self_paced` on the ctrlX |
 
 ## 3. Configure and activate
 

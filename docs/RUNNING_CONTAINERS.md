@@ -23,8 +23,8 @@ All configuration is done through a single `.env` file. Copy `comissioning.env.e
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `ROBOT_TYPE` | Yes | `ur` | Which robot image to use. Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`. |
-| `VERSION_TAG` | Yes | `1.6.x` | Image version tag. Should match your b-controlled-box app version. |
+| `ROBOT_TYPE` | Yes | `ur` | Your robot. Sets the default container name and, with a private registry, the image name. The public image has the packages of all robots. Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`, `franka`. |
+| `VERSION_TAG` | No | `jazzy-latest` | Image version tag. It must match the version of the b»controlled box apps on the ctrlX CORE. The argument of `./start.sh` overrides it. See [Image tags](#image-tags). |
 | `HOST_NETWORK_INTERFACE` | Yes | _(empty)_ | The network interface on your PC connected to the `192.168.28.x` network. Use `ip addr` to find it. |
 | `CONTAINER_MACVLAN_IP` | Yes | `192.168.28.202` | Static IP assigned to the container on the macvlan network. |
 | `CONTAINER_NAME` | No | _(auto)_ | Override the container name. Defaults to `b-robotized-<ROBOT_TYPE>-commission`. |
@@ -34,12 +34,34 @@ All configuration is done through a single `.env` file. Copy `comissioning.env.e
 
 ## 2. Running a Public Image (Default)
 
-This is the standard workflow described in [SETUP_COMMMISSIONING.md](SETUP_COMMMISSIONING.md). Public images are available without authentication.
+This is the standard workflow described in [SETUP_COMMMISSIONING.md](SETUP_COMMMISSIONING.md). The public image is available without authentication:
 
-1. Configure your `.env` file with the correct `ROBOT_TYPE` and `VERSION_TAG`.
-2. Run `./start.sh`.
-   - On first run, the image is pulled from the public registry.
-   - On subsequent runs, the locally cached image is used automatically.
+```
+code.b-robotized.com:5050/b_public/b_products/b_controlled_box/b-controlled-box-commissioning:<tag>
+```
+
+It contains the packages of all supported robots.
+
+### Image tags
+
+| Tag | ROS 2 | Content |
+|---|---|---|
+| `jazzy-latest` | Jazzy | Newest image (default) |
+| `latest` | Jazzy | Newest b»controlled box release |
+| `<major>.<minor>.x`, e.g. `2.3.x` | Jazzy | Newest release of this minor version |
+| `<release>`, e.g. `2.3.0-4.x` | Jazzy | This release |
+| `lyrical-latest` | Lyrical | Newest image |
+| `<major>.<minor>.x-lyrical`, e.g. `2.3.x-lyrical` | Lyrical | Newest release of this minor version |
+| `<release>-lyrical`, e.g. `2.3.0-4.x-lyrical` | Lyrical | This release |
+
+Use the ROS 2 distribution and the version of the b»controlled box apps on your ctrlX CORE.
+
+### Steps
+
+1. Configure your `.env` file with the correct `ROBOT_TYPE`. Set `VERSION_TAG` or leave it empty for `jazzy-latest`.
+2. Run `./start.sh`, or `./start.sh <tag>` for another image version (e.g. `./start.sh lyrical-latest`).
+   - Tags that change with each new image or release (`jazzy-latest`, `lyrical-latest`, `latest`, `<major>.<minor>.x`, `<major>.<minor>.x-lyrical`) are pulled on each start. Without network, the local image is used.
+   - Other tags are pulled only on the first run. Then the local image is used.
 3. Run `./enter.sh` to open a shell in the container.
 4. Run `./stop.sh` when finished.
 
@@ -57,7 +79,7 @@ If b-robotized has built a custom image specifically for your project, it will b
 1. In your `.env` file, set:
    ```
    ROBOT_TYPE=my-client-poc
-   VERSION_TAG=1.6.x
+   VERSION_TAG=<tag provided by b-robotized>
    USE_PRIVATE_REGISTRY=true
    ```
 
@@ -74,34 +96,31 @@ If b-robotized has built a custom image specifically for your project, it will b
 
 ## 4. Running a Locally-Built Custom Image
 
-If you have built a custom image locally using the [b_controlled_box_commissioning_containers](https://github.com/b-robotized/b_controlled_box_commissioning_containers) repository, `start.sh` will automatically detect and use it without pulling from any remote registry.
+If you have built the image locally with the [b-controlled-box-commissioning](https://code.b-robotized.com/b_public/b_products/b_controlled_box/b-controlled-box-commissioning) repository, `start.sh` uses it without pulling from the registry.
 
 ### How it works
 
-When you run `build-robot-image.sh` in the `b_controlled_box_commissioning_containers` repository, the resulting image is tagged with the **full public registry path** locally:
+`build-image.sh` in that repository tags the image with the **public image path** and the tag of its ROS 2 sync, e.g.:
 
 ```
-code.b-robotized.com:5050/b_public/b_products/b_controlled_box/b-controlled-box-commissioning-containers/ur-commission:1.6.x
+code.b-robotized.com:5050/b_public/b_products/b_controlled_box/b-controlled-box-commissioning:jazzy-20261116
 ```
 
-This is the same path that `start.sh` checks for. Since the image already exists locally, the pull step is skipped entirely.
+This is the same path that `start.sh` checks for. Since the image already exists locally, the pull step is skipped.
 
 ### Steps
 
-1. Build your custom image in the `b_controlled_box_commissioning_containers` repository:
+1. Build the image in the `b-controlled-box-commissioning` repository:
    ```bash
-   cd b_controlled_box_commissioning_containers/
-   ./build-robot-image.sh my-custom-name my-tag
+   cd b-controlled-box-commissioning/
+   ./build-image.sh jazzy     # or: ./build-image.sh lyrical
    ```
 
-2. Return to this repository and make sure your `.env` has matching values:
+2. Return to this repository and start the container with the tag that `build-image.sh` printed:
+   ```bash
+   ./start.sh jazzy-20261116
    ```
-   ROBOT_TYPE=my-custom-name
-   VERSION_TAG=my-tag
-   ```
-   Leave `USE_PRIVATE_REGISTRY` empty (your local image uses the public registry tag).
-
-3. Run `./start.sh` - it will find the local image and skip pulling.
+   Leave `USE_PRIVATE_REGISTRY` empty.
 
 > **To revert to the upstream image:** Remove the local image with `docker rmi <image-tag>` and run `./start.sh` again. It will pull the official version from the registry.
 
@@ -111,7 +130,7 @@ This is the same path that `start.sh` checks for. Since the image already exists
 
 | Script | Purpose |
 |---|---|
-| `./start.sh` | Pulls the image (if not local), tags it, and starts the container via `docker compose up -d`. |
+| `./start.sh [tag]` | Pulls the image (see [Image tags](#image-tags)), tags it, and starts the container via `docker compose up -d`. The optional tag overrides `VERSION_TAG`. |
 | `./enter.sh` | Opens an interactive bash shell inside the running container. |
 | `./stop.sh` | Stops and removes the container via `docker compose down`. |
 
@@ -129,7 +148,7 @@ You have not configured the `HOST_NETWORK_INTERFACE` variable in your `.env` fil
 
 ### "Image not found" / pull fails
 
-- **Public image**: Check that `ROBOT_TYPE` and `VERSION_TAG` are correct. Verify your internet connection.
+- **Public image**: Check that the tag (`VERSION_TAG` or the argument of `./start.sh`) is in the [Image tags](#image-tags) table. Verify your internet connection.
 - **Private image**: Make sure `USE_PRIVATE_REGISTRY=true` is set and that you have run `docker login` with valid credentials.
 
 ### "unauthorized: access forbidden" during pull

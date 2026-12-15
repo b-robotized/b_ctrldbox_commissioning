@@ -25,27 +25,37 @@ if [ -z "$HOST_NETWORK_INTERFACE" ]; then
     exit 1
 fi
 
+# --- Image version ---
+# Order: the argument of start.sh (e.g. './start.sh 2.3.0-4.x'), VERSION_TAG in the
+# .env file, then 'jazzy-latest' (the newest ROS 2 Jazzy image).
+# Tags of the public image:
+#   jazzy-latest, latest (newest release),         ROS 2 Jazzy, e.g. 2.3.x, 2.3.0-4.x
+#   <major>.<minor>.x, <release>
+#   lyrical-latest, <major>.<minor>.x-lyrical,     ROS 2 Lyrical, e.g. 2.3.x-lyrical,
+#   <release>-lyrical                              2.3.0-4.x-lyrical
+# The image version must match the version of the b»controlled box apps on the ctrlX CORE.
+export VERSION_TAG=${1:-${VERSION_TAG:-jazzy-latest}}
+
 # --- Determine the container registry URL ---
-# By default, images are pulled from the public registry. If you have been
-# provided a private image and an access token by b-robotized, set
+# By default, the public image with the packages of all robots is used. If you have
+# been provided a private image and an access token by b-robotized, set
 # USE_PRIVATE_REGISTRY=true in your .env file and authenticate with
 #
 # echo "<deploy-token>" | docker login code.b-robotized.com:5050 -u ctrlx --password-stdin
 #
 # before running start.sh.
-IMAGE_REGISTRY_URL_PUBLIC="code.b-robotized.com:5050/b_public/b_products/b_controlled_box/b-controlled-box-commissioning-containers"
+IMAGE_PUBLIC="code.b-robotized.com:5050/b_public/b_products/b_controlled_box/b-controlled-box-commissioning"
 IMAGE_REGISTRY_URL_PRIVATE="code.b-robotized.com:5050/b-controlled-box/releases"
 
 if [ "$USE_PRIVATE_REGISTRY" = "true" ]; then
-  export IMAGE_REGISTRY_URL="${IMAGE_REGISTRY_URL_PRIVATE}"
+  export IMAGE_NAME=${ROBOT_TYPE}-commission
+  export IMAGE_URL_FULL=${IMAGE_REGISTRY_URL_PRIVATE}/${IMAGE_NAME}:${VERSION_TAG}
 else
-  export IMAGE_REGISTRY_URL="${IMAGE_REGISTRY_URL_PUBLIC}"
+  export IMAGE_NAME=b-controlled-box-commissioning
+  export IMAGE_URL_FULL=${IMAGE_PUBLIC}:${VERSION_TAG}
 fi
-
-export IMAGE_NAME=${ROBOT_TYPE}-commission
-export IMAGE_URL_FULL=${IMAGE_REGISTRY_URL}/${IMAGE_NAME}:${VERSION_TAG}
 export IMAGE_TAG_FINAL=b-robotized/${IMAGE_NAME}:${VERSION_TAG}
 
 if [ -z "$CONTAINER_NAME" ]; then
-    export CONTAINER_NAME=b-robotized-${IMAGE_NAME}
+    export CONTAINER_NAME=b-robotized-${ROBOT_TYPE}-commission
 fi

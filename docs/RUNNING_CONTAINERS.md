@@ -23,8 +23,8 @@ All configuration is done through a single `.env` file. Copy `comissioning.env.e
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `ROBOT_TYPE` | Yes | `ur` | Which robot image to use. Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`. |
-| `VERSION_TAG` | Yes | `1.6.x` | Image version tag. Should match your b-controlled-box app version. |
+| `ROBOT_TYPE` | Yes | `ur` | Your robot. Sets the default container name and, with a private registry, the image name. The public image has the packages of all robots. Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`, `franka`. |
+| `VERSION_TAG` | No | `jazzy-latest` | Image version tag. `start.sh` pins a moving tag with its digest (`<tag>@sha256:<digest>`). It must match the version of the b»controlled box apps on the ctrlX CORE. The argument of `./start.sh` overrides it. See [Image tags](#image-tags). |
 | `HOST_NETWORK_INTERFACE` | Yes | _(empty)_ | The network interface on your PC connected to the `192.168.28.x` network. Use `ip addr` to find it. |
 | `CONTAINER_MACVLAN_IP` | Yes | `192.168.28.202` | Static IP assigned to the container on the macvlan network. |
 | `CONTAINER_NAME` | No | _(auto)_ | Override the container name. Defaults to `b-robotized-<ROBOT_TYPE>-commission`. |
@@ -34,12 +34,54 @@ All configuration is done through a single `.env` file. Copy `comissioning.env.e
 
 ## 2. Running a Public Image (Default)
 
-This is the standard workflow described in [SETUP_COMMMISSIONING.md](SETUP_COMMMISSIONING.md). Public images are available without authentication.
+This is the standard workflow described in [SETUP_COMMMISSIONING.md](SETUP_COMMMISSIONING.md). The public image is available without authentication:
 
-1. Configure your `.env` file with the correct `ROBOT_TYPE` and `VERSION_TAG`.
-2. Run `./start.sh`.
-   - On first run, the image is pulled from the public registry.
-   - On subsequent runs, the locally cached image is used automatically.
+```
+code.b-robotized.com:5050/b_public/b_products/b_controlled_box/b-controlled-box-commissioning:<tag>
+```
+
+It contains the packages of all supported robots.
+
+### Image tags
+
+| Tag | ROS 2 | Content |
+|---|---|---|
+| `jazzy-latest` | Jazzy | Newest image (default) |
+| `<major>.x.x-jazzy`, e.g. `2.x.x-jazzy` | Jazzy | Newest release of this major version |
+| `<major>.<minor>.x-jazzy`, e.g. `2.3.x-jazzy` | Jazzy | Newest release of this minor version |
+| `<version>-jazzy`, e.g. `2.3.0-jazzy` | Jazzy | This release |
+| `lyrical-latest` | Lyrical | Newest image |
+| `<major>.x.x-lyrical`, e.g. `2.x.x-lyrical` | Lyrical | Newest release of this major version |
+| `<major>.<minor>.x-lyrical`, e.g. `2.3.x-lyrical` | Lyrical | Newest release of this minor version |
+| `<version>-lyrical`, e.g. `2.3.0-lyrical` | Lyrical | This release |
+
+Use the ROS 2 distribution and the version of the b»controlled box apps on your ctrlX CORE.
+`<version>` is the version of the b»controlled box RT app without the build part, e.g. `2.3.0` for `2.3.0-4.x`.
+Each tag names the ROS 2 distribution. Do not use tags without it (`latest`, `2.3.x`, `2.3.0-4.x`): they are from older releases and are Jazzy only.
+
+### ROS 2 Lyrical
+
+Use the Lyrical image when the ctrlX CORE runs the Lyrical apps (`b-controlled-box-rt-lyrical`, `ros2-base-lyrical`, ...).
+The container and the ctrlX CORE must use the same ROS 2 distribution: Jazzy and Lyrical nodes do not work together.
+For example, the Lyrical RT app does not accept a robot description from a Jazzy container.
+
+1. Set the Lyrical tag in your `.env` file, for example:
+   ```
+   VERSION_TAG=lyrical-latest
+   ```
+   or a release, e.g. `VERSION_TAG=2.3.0-lyrical`. You can also give the tag as argument: `./start.sh lyrical-latest`.
+2. Run `./start.sh`. On the first start it pulls the image and pins it with its digest (`VERSION_TAG=lyrical-latest@sha256:<digest>`), the same as for Jazzy.
+3. To change between Jazzy and Lyrical, stop the container (`./stop.sh`) and start it with the other tag, e.g. `./start.sh jazzy-latest`. `start.sh` pins the new image.
+
+The Lyrical image is based on Ubuntu 26.04. The workspace and the commissioning files are the same as in the Jazzy image.
+
+### Steps
+
+1. Configure your `.env` file with the correct `ROBOT_TYPE`. Set `VERSION_TAG` or leave it empty for `jazzy-latest`.
+2. Run `./start.sh`, or `./start.sh <tag>` for another image version (e.g. `./start.sh 2.3.0-jazzy`).
+   - Tags that change with new images or releases (`jazzy-latest`, `lyrical-latest`, `<major>.x.x-<distro>`, `<major>.<minor>.x-<distro>`): `start.sh` pulls the image and pins it in the `.env` file with its digest, e.g. `VERSION_TAG=jazzy-latest@sha256:<digest>`. The next starts use this image, also when a newer image exists. So the version does not change by itself.
+   - Other tags are pulled only on the first run. Then the local image is used.
+   - To update a pinned image, run `./start.sh <tag>`, e.g. `./start.sh jazzy-latest`. It pulls the newest image and pins it.
 3. Run `./enter.sh` to open a shell in the container.
 4. Run `./stop.sh` when finished.
 
@@ -57,7 +99,7 @@ If b-robotized has built a custom image specifically for your project, it will b
 1. In your `.env` file, set:
    ```
    ROBOT_TYPE=my-client-poc
-   VERSION_TAG=1.6.x
+   VERSION_TAG=<tag provided by b-robotized>
    USE_PRIVATE_REGISTRY=true
    ```
 
@@ -74,34 +116,31 @@ If b-robotized has built a custom image specifically for your project, it will b
 
 ## 4. Running a Locally-Built Custom Image
 
-If you have built a custom image locally using the [b_controlled_box_commissioning_containers](https://github.com/b-robotized/b_controlled_box_commissioning_containers) repository, `start.sh` will automatically detect and use it without pulling from any remote registry.
+If you have built the image locally with the [b-controlled-box-commissioning](https://code.b-robotized.com/b_public/b_products/b_controlled_box/b-controlled-box-commissioning) repository, `start.sh` uses it without pulling from the registry.
 
 ### How it works
 
-When you run `build-robot-image.sh` in the `b_controlled_box_commissioning_containers` repository, the resulting image is tagged with the **full public registry path** locally:
+`build-image.sh` in that repository tags the image with the **public image path** and the tag of its ROS 2 sync, e.g.:
 
 ```
-code.b-robotized.com:5050/b_public/b_products/b_controlled_box/b-controlled-box-commissioning-containers/ur-commission:1.6.x
+code.b-robotized.com:5050/b_public/b_products/b_controlled_box/b-controlled-box-commissioning:jazzy-20261116
 ```
 
-This is the same path that `start.sh` checks for. Since the image already exists locally, the pull step is skipped entirely.
+This is the same path that `start.sh` checks for. Since the image already exists locally, the pull step is skipped.
 
 ### Steps
 
-1. Build your custom image in the `b_controlled_box_commissioning_containers` repository:
+1. Build the image in the `b-controlled-box-commissioning` repository:
    ```bash
-   cd b_controlled_box_commissioning_containers/
-   ./build-robot-image.sh my-custom-name my-tag
+   cd b-controlled-box-commissioning/
+   ./build-image.sh jazzy     # or: ./build-image.sh lyrical
    ```
 
-2. Return to this repository and make sure your `.env` has matching values:
+2. Return to this repository and start the container with the tag that `build-image.sh` printed:
+   ```bash
+   ./start.sh jazzy-20261116
    ```
-   ROBOT_TYPE=my-custom-name
-   VERSION_TAG=my-tag
-   ```
-   Leave `USE_PRIVATE_REGISTRY` empty (your local image uses the public registry tag).
-
-3. Run `./start.sh` - it will find the local image and skip pulling.
+   Leave `USE_PRIVATE_REGISTRY` empty.
 
 > **To revert to the upstream image:** Remove the local image with `docker rmi <image-tag>` and run `./start.sh` again. It will pull the official version from the registry.
 
@@ -111,7 +150,7 @@ This is the same path that `start.sh` checks for. Since the image already exists
 
 | Script | Purpose |
 |---|---|
-| `./start.sh` | Pulls the image (if not local), tags it, and starts the container via `docker compose up -d`. |
+| `./start.sh [tag]` | Pulls the image (see [Image tags](#image-tags)), tags it, and starts the container via `docker compose up -d`. The optional tag overrides `VERSION_TAG`. |
 | `./enter.sh` | Opens an interactive bash shell inside the running container. |
 | `./stop.sh` | Stops and removes the container via `docker compose down`. |
 
@@ -129,7 +168,7 @@ You have not configured the `HOST_NETWORK_INTERFACE` variable in your `.env` fil
 
 ### "Image not found" / pull fails
 
-- **Public image**: Check that `ROBOT_TYPE` and `VERSION_TAG` are correct. Verify your internet connection.
+- **Public image**: Check that the tag (`VERSION_TAG` or the argument of `./start.sh`) is in the [Image tags](#image-tags) table. Verify your internet connection.
 - **Private image**: Make sure `USE_PRIVATE_REGISTRY=true` is set and that you have run `docker login` with valid credentials.
 
 ### "unauthorized: access forbidden" during pull
@@ -148,7 +187,9 @@ echo "<deploy-token>" | docker login code.b-robotized.com:5050 -u ctrlx --passwo
 
 ### I want to force a fresh pull of the image
 
-Remove the cached local image first:
+For a moving tag, run `./start.sh <tag>` (e.g. `./start.sh jazzy-latest`): it pulls the newest image and pins it.
+
+For other tags, remove the cached local image first:
 ```bash
 docker rmi <IMAGE_URL_FULL>
 ```

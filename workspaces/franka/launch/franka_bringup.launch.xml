@@ -31,7 +31,7 @@
   <arg name="is_async" default="true" description="Run Franka driver in a separate thread (Necessary for real robot control)"/>
   <arg name="cpu_affinity" default="[2,3]" description="Pin Franka driver to RT cores (cores 2,3 on CtrlX)"/>
   <arg name="thread_priority" default="70" description="Set Franka Driver Priority"/>
-  <arg name="scheduling_policy" default="slave" description="Franka Driver scheduling polic. Slave - wait on robot signal to start read/write"/>
+  <arg name="scheduling_policy" default="self_paced" description="Franka driver scheduling policy. self_paced: read/write waits for the robot signal"/>
 
   <!-- DESCRIPTION -->
   <include file="$(find-pkg-share b_robotized_franka_demo)/launch/franka_description.launch.xml">

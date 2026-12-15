@@ -29,8 +29,10 @@ fi
 # Order: the argument of start.sh (e.g. './start.sh 2.3.0-jazzy'), VERSION_TAG in the
 # .env file, then 'jazzy-latest' (the newest ROS 2 Jazzy image).
 # Tags of the public image:
-#   jazzy-latest, <major>.<minor>.x-jazzy, <version>-jazzy        e.g. 2.3.x-jazzy, 2.3.0-jazzy
-#   lyrical-latest, <major>.<minor>.x-lyrical, <version>-lyrical  e.g. 2.3.0-lyrical
+#   <distro>-latest              newest image, e.g. jazzy-latest, lyrical-latest
+#   <major>.x.x-<distro>         newest release of a major version, e.g. 2.x.x-jazzy
+#   <major>.<minor>.x-<distro>   newest release of a minor version, e.g. 2.3.x-lyrical
+#   <version>-<distro>           one release, e.g. 2.3.0-jazzy
 # The image version must match the version of the b»controlled box apps on the ctrlX CORE.
 # start.sh pins a tag that moves with new images to its digest in the .env file, e.g.
 # VERSION_TAG=jazzy-latest@sha256:<digest>. Then the image does not change by itself.

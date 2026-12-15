@@ -47,9 +47,11 @@ It contains the packages of all supported robots.
 | Tag | ROS 2 | Content |
 |---|---|---|
 | `jazzy-latest` | Jazzy | Newest image (default) |
+| `<major>.x.x-jazzy`, e.g. `2.x.x-jazzy` | Jazzy | Newest release of this major version |
 | `<major>.<minor>.x-jazzy`, e.g. `2.3.x-jazzy` | Jazzy | Newest release of this minor version |
 | `<version>-jazzy`, e.g. `2.3.0-jazzy` | Jazzy | This release |
 | `lyrical-latest` | Lyrical | Newest image |
+| `<major>.x.x-lyrical`, e.g. `2.x.x-lyrical` | Lyrical | Newest release of this major version |
 | `<major>.<minor>.x-lyrical`, e.g. `2.3.x-lyrical` | Lyrical | Newest release of this minor version |
 | `<version>-lyrical`, e.g. `2.3.0-lyrical` | Lyrical | This release |
 
@@ -77,7 +79,7 @@ The Lyrical image is based on Ubuntu 26.04. The workspace and the commissioning 
 
 1. Configure your `.env` file with the correct `ROBOT_TYPE`. Set `VERSION_TAG` or leave it empty for `jazzy-latest`.
 2. Run `./start.sh`, or `./start.sh <tag>` for another image version (e.g. `./start.sh 2.3.0-jazzy`).
-   - Tags that change with new images or releases (`jazzy-latest`, `lyrical-latest`, `<major>.<minor>.x-<distro>`): `start.sh` pulls the image and pins it in the `.env` file with its digest, e.g. `VERSION_TAG=jazzy-latest@sha256:<digest>`. The next starts use this image, also when a newer image exists. So the version does not change by itself.
+   - Tags that change with new images or releases (`jazzy-latest`, `lyrical-latest`, `<major>.x.x-<distro>`, `<major>.<minor>.x-<distro>`): `start.sh` pulls the image and pins it in the `.env` file with its digest, e.g. `VERSION_TAG=jazzy-latest@sha256:<digest>`. The next starts use this image, also when a newer image exists. So the version does not change by itself.
    - Other tags are pulled only on the first run. Then the local image is used.
    - To update a pinned image, run `./start.sh <tag>`, e.g. `./start.sh jazzy-latest`. It pulls the newest image and pins it.
 3. Run `./enter.sh` to open a shell in the container.

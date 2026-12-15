@@ -4,8 +4,8 @@ source ./common.sh "$@"
 
 # ---------------------------------------------------------------------------
 # Image resolution.
-# - Tags that move with new images (<distro>-latest, <major>.<minor>.x-<distro>, and the
-#   older latest and <major>.<minor>.x):
+# - Tags that move with new images (<distro>-latest, <major>.x.x-<distro>,
+#   <major>.<minor>.x-<distro>, and the older latest and <major>.<minor>.x):
 #   pull, then pin the digest in the .env file (VERSION_TAG=<tag>@sha256:<digest>).
 #   The next starts use this image. To update, run './start.sh <tag>' again.
 # - Other tags and pinned images: prefer the local image, pull only if missing.
@@ -16,7 +16,7 @@ if [ "$USE_PRIVATE_REGISTRY" = "true" ]; then
   echo ""
 fi
 
-if [[ -z "$IMAGE_DIGEST" && ( "$VERSION_TAG" == latest || "$VERSION_TAG" == *-latest || "$VERSION_TAG" =~ ^[0-9]+\.[0-9]+\.x(-[a-z]+)?$ ) ]]; then
+if [[ -z "$IMAGE_DIGEST" && ( "$VERSION_TAG" == latest || "$VERSION_TAG" == *-latest || "$VERSION_TAG" =~ ^[0-9]+\.([0-9]+|x)\.x(-[a-z]+)?$ ) ]]; then
   echo "Image tag '${VERSION_TAG}' changes with new images. Pulling '${IMAGE_URL_FULL}'..."
   docker pull "${IMAGE_URL_FULL}"
   DIGEST=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "${IMAGE_URL_FULL}" \

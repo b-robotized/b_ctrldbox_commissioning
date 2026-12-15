@@ -47,20 +47,37 @@ It contains the packages of all supported robots.
 | Tag | ROS 2 | Content |
 |---|---|---|
 | `jazzy-latest` | Jazzy | Newest image (default) |
-| `latest` | Jazzy | Newest b»controlled box release |
-| `<major>.<minor>.x`, e.g. `2.3.x` | Jazzy | Newest release of this minor version |
-| `<release>`, e.g. `2.3.0-4.x` | Jazzy | This release |
+| `<major>.<minor>.x-jazzy`, e.g. `2.3.x-jazzy` | Jazzy | Newest release of this minor version |
+| `<version>-jazzy`, e.g. `2.3.0-jazzy` | Jazzy | This release |
 | `lyrical-latest` | Lyrical | Newest image |
 | `<major>.<minor>.x-lyrical`, e.g. `2.3.x-lyrical` | Lyrical | Newest release of this minor version |
-| `<release>-lyrical`, e.g. `2.3.0-4.x-lyrical` | Lyrical | This release |
+| `<version>-lyrical`, e.g. `2.3.0-lyrical` | Lyrical | This release |
 
 Use the ROS 2 distribution and the version of the b»controlled box apps on your ctrlX CORE.
+`<version>` is the version of the b»controlled box RT app without the build part, e.g. `2.3.0` for `2.3.0-4.x`.
+Each tag names the ROS 2 distribution. Do not use tags without it (`latest`, `2.3.x`, `2.3.0-4.x`): they are from older releases and are Jazzy only.
+
+### ROS 2 Lyrical
+
+Use the Lyrical image when the ctrlX CORE runs the Lyrical apps (`b-controlled-box-rt-lyrical`, `ros2-base-lyrical`, ...).
+The container and the ctrlX CORE must use the same ROS 2 distribution: Jazzy and Lyrical nodes do not work together.
+For example, the Lyrical RT app does not accept a robot description from a Jazzy container.
+
+1. Set the Lyrical tag in your `.env` file, for example:
+   ```
+   VERSION_TAG=lyrical-latest
+   ```
+   or a release, e.g. `VERSION_TAG=2.3.0-lyrical`. You can also give the tag as argument: `./start.sh lyrical-latest`.
+2. Run `./start.sh`. On the first start it pulls the image and pins it with its digest (`VERSION_TAG=lyrical-latest@sha256:<digest>`), the same as for Jazzy.
+3. To change between Jazzy and Lyrical, stop the container (`./stop.sh`) and start it with the other tag, e.g. `./start.sh jazzy-latest`. `start.sh` pins the new image.
+
+The Lyrical image is based on Ubuntu 26.04. The workspace and the commissioning files are the same as in the Jazzy image.
 
 ### Steps
 
 1. Configure your `.env` file with the correct `ROBOT_TYPE`. Set `VERSION_TAG` or leave it empty for `jazzy-latest`.
-2. Run `./start.sh`, or `./start.sh <tag>` for another image version (e.g. `./start.sh lyrical-latest`).
-   - Tags that change with new images or releases (`jazzy-latest`, `lyrical-latest`, `latest`, `<major>.<minor>.x`, `<major>.<minor>.x-lyrical`): `start.sh` pulls the image and pins it in the `.env` file with its digest, e.g. `VERSION_TAG=jazzy-latest@sha256:<digest>`. The next starts use this image, also when a newer image exists. So the version does not change by itself.
+2. Run `./start.sh`, or `./start.sh <tag>` for another image version (e.g. `./start.sh 2.3.0-jazzy`).
+   - Tags that change with new images or releases (`jazzy-latest`, `lyrical-latest`, `<major>.<minor>.x-<distro>`): `start.sh` pulls the image and pins it in the `.env` file with its digest, e.g. `VERSION_TAG=jazzy-latest@sha256:<digest>`. The next starts use this image, also when a newer image exists. So the version does not change by itself.
    - Other tags are pulled only on the first run. Then the local image is used.
    - To update a pinned image, run `./start.sh <tag>`, e.g. `./start.sh jazzy-latest`. It pulls the newest image and pins it.
 3. Run `./enter.sh` to open a shell in the container.

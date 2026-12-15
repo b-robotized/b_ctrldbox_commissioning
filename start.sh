@@ -4,7 +4,8 @@ source ./common.sh "$@"
 
 # ---------------------------------------------------------------------------
 # Image resolution.
-# - Tags that move with new images (*-latest, latest, <major>.<minor>.x[-<distro>]):
+# - Tags that move with new images (<distro>-latest, <major>.<minor>.x-<distro>, and the
+#   older latest and <major>.<minor>.x):
 #   pull, then pin the digest in the .env file (VERSION_TAG=<tag>@sha256:<digest>).
 #   The next starts use this image. To update, run './start.sh <tag>' again.
 # - Other tags and pinned images: prefer the local image, pull only if missing.

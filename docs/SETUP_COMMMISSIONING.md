@@ -126,7 +126,7 @@ Click **SAVE** and you're ready to spawn the controllers!
 
 The controller manager on the ctrlX CORE reads the parameters from this file, and the spawners in the container read the file of the container.
 Keep both files the same, and update the file on the ctrlX CORE when you change the file in the container or update b»controlled box.
-Since b»controlled box 2.3.0 the parameters have new names: `scheduling_policy: self_paced` (was `slave`) and `sync_to_hardware` (was `slave_to_hardware`).
+Since b»controlled box 2.0.0 the parameters have new names: `scheduling_policy: self_paced` (was `slave`) and `sync_to_hardware` (was `slave_to_hardware`).
 An old name in the file on the ctrlX CORE overrides the new name from the container, for example `slave_to_hardware: ur3e` overrides `sync_to_hardware: ur7e`.
 
 

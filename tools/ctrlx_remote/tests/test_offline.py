@@ -35,7 +35,11 @@ import tarfile
 import zipfile
 from pathlib import Path
 
+import requests
+from requests.adapters import BaseAdapter
+
 from ctrlx_remote.apps import is_newer, plan_updates, read_app_file, version_key
+from ctrlx_remote.client import CtrlxClient, Credentials
 from ctrlx_remote.transfer import sanitize
 
 
@@ -127,3 +131,73 @@ def test_sanitize(tmp_path):
         assert key not in clean
     assert "hostname" not in clean["system"]
     assert clean["packageManagement"] == {"allowUnknownApps": True}
+
+
+class ExpiredTokenDevice(BaseAdapter):
+    """Fake device: the first request gets 401 (token expired), the next ones succeed."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.expired = True
+        self.bodies: list[bytes] = []
+
+    def send(self, request, **kwargs):
+        response = requests.Response()
+        response.request, response.url = request, request.url
+        if request.url.endswith("/auth/token"):
+            self.expired = False
+            response.status_code, response._content = 200, b'{"access_token": "new"}'
+        elif self.expired:
+            response.status_code, response._content = 401, b""
+        else:
+            self.bodies.append(request.body or b"")
+            response.status_code, response._content = 200, b'{"id": "task-1"}'
+        return response
+
+    def close(self) -> None:
+        pass
+
+
+def expired_client() -> tuple[CtrlxClient, ExpiredTokenDevice]:
+    client = CtrlxClient(Credentials("box", "user", "password"))
+    device = ExpiredTokenDevice()
+    client.session.mount("https://", device)
+    client._token = "old"
+    return client, device
+
+
+def test_upload_after_token_expiry(tmp_path):
+    first = tmp_path / "ros2-base-jazzy_1.0_arm64.snap"
+    second = tmp_path / "core22_20260410_arm64.snap"
+    first.write_bytes(b"FIRST-APP" * 100)
+    second.write_bytes(b"SECOND-APP" * 100)
+
+    client, device = expired_client()
+    client.app_storage_upload(first)
+    assert b"FIRST-APP" * 100 in device.bodies[-1]
+
+    client, device = expired_client()
+    client.batch_upload([first, second])
+    assert b"FIRST-APP" * 100 in device.bodies[-1]
+    assert b"SECOND-APP" * 100 in device.bodies[-1]
+
+
+def test_apply_setup_after_token_expiry(tmp_path):
+    backup = tmp_path / "box_ctrlx-backup.zip"
+    backup.write_bytes(b"BACKUP" * 100)
+    client, device = expired_client()
+    with open(backup, "rb") as handle:
+        client.request(
+            "POST",
+            "/setup/api/v1/apply",
+            files={"setup": (backup.name, handle, "application/zip")},
+            data={"mode": "merge"},
+        )
+    assert b"BACKUP" * 100 in device.bodies[-1]
+    assert b"merge" in device.bodies[-1]
+
+
+def test_json_request_after_token_expiry():
+    client, device = expired_client()
+    assert client.request("PUT", "/x", json={"state": "SETUP"}).json() == {"id": "task-1"}
+    assert device.bodies == [b'{"state": "SETUP"}']

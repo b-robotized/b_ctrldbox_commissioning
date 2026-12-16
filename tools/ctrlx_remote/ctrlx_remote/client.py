@@ -179,10 +179,14 @@ class CtrlxClient:
         if self._token is None:
             self.login()
         kwargs.setdefault("timeout", self.timeout)
+        # The first request reads uploaded files to the end; keep their start positions.
+        uploads = [(handle, handle.tell()) for handle in _upload_handles(kwargs)]
         response = self.session.request(method, f"{self.base_url}{path}", **kwargs)
         if response.status_code == 401:
-            # Token expired: log in again once.
+            # Token expired: log in again once, and send the uploaded files again.
             self.login()
+            for handle, position in uploads:
+                handle.seek(position)
             response = self.session.request(method, f"{self.base_url}{path}", **kwargs)
         _raise_for_status(response)
         return response
@@ -554,6 +558,15 @@ class CtrlxClient:
             if time.monotonic() > deadline:
                 raise CtrlxError(f"Task {task_id} did not finish in {timeout} s")
             time.sleep(poll)
+
+
+def _upload_handles(kwargs: dict[str, Any]) -> list[Any]:
+    """File objects in the `files` and `data` arguments of a request (they can be rewound)."""
+    files = kwargs.get("files") or ()
+    values = files.values() if isinstance(files, dict) else (value for _, value in files)
+    candidates = [value[1] if isinstance(value, tuple) else value for value in values]
+    candidates.append(kwargs.get("data"))
+    return [c for c in candidates if hasattr(c, "seek") and hasattr(c, "tell")]
 
 
 def _task_id(response: requests.Response) -> str:

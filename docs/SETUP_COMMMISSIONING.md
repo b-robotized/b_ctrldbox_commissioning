@@ -64,9 +64,9 @@ If encountering NTP connection issues, refer to [NTP server setup](./SETUP_NTP_S
   ```
   cp comissioning.env.example commissioning.env
   ```
-  * `ROBOT_TYPE`: Set to your robot model (e.g., `kuka`). Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`, `yaskawa`.
+  * `ROBOT_TYPE`: Set to your robot model (e.g., `kuka`). Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`, `franka`, `yaskawa`.
 
-  * `VERSION_TAG`: Image version tag. Should match your b-controlled-box app version (e.g., `1.6.x`).
+  * `VERSION_TAG`: Image version tag. Leave it empty for `jazzy-latest` (newest ROS 2 Jazzy image). For ROS 2 Lyrical use `lyrical-latest`, see [ROS 2 Lyrical](RUNNING_CONTAINERS.md#ros-2-lyrical). It must match the version of the b»controlled box apps on the ctrlX CORE. You can also give the tag as argument: `./start.sh 2.3.0-jazzy`. After the first pull, `start.sh` pins the image in `VERSION_TAG` with its digest, so the version does not change by itself. See [Image tags](RUNNING_CONTAINERS.md#image-tags).
 
   * `HOST_NETWORK_INTERFACE`: The name of the network interface on your PC connected to the ctrlX device (e.g., `eth0`). Use `ip addr` or `ifconfig` to find it.
 
@@ -120,9 +120,14 @@ Open `b-controlled-box` directory and open `scenario_controllers.yaml`
 
 ![scenario-controllers](assets/ctrlx_scenario_controllers.png)
 
-**In the commissioning container**, navigate to `b_ctrldbox_commissioning/scripts` directory, and copy the contents of `scenario_controllers.yaml` there to the `scenario_controllers.yaml` on CtrlX.
+**In the commissioning container**, open `b_ctrldbox_commissioning/workspaces/<robot>/config/scenario_controllers.yaml` and copy its contents to the `scenario_controllers.yaml` on CtrlX.
 
 Click **SAVE** and you're ready to spawn the controllers!
+
+The controller manager on the ctrlX CORE reads the parameters from this file, and the spawners in the container read the file of the container.
+Keep both files the same, and update the file on the ctrlX CORE when you change the file in the container or update b»controlled box.
+Since b»controlled box 2.0.0 the parameters have new names: `scheduling_policy: self_paced` (was `slave`) and `sync_to_hardware` (was `slave_to_hardware`).
+An old name in the file on the ctrlX CORE overrides the new name from the container, for example `slave_to_hardware: ur3e` overrides `sync_to_hardware: ur7e`.
 
 
 ### 2.6 Launch the robot commands

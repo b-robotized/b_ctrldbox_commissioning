@@ -10,7 +10,7 @@
     <xacro:property name="ros2_control_hardware_type" value="$(arg ros2_control_hardware_type)"/>
     <xacro:arg name="mock_sensor_commands" default="true" />
     <xacro:arg name="is_async" default="true" />
-    <xacro:arg name="scheduling_policy" default="slave" />
+    <xacro:arg name="scheduling_policy" default="self_paced" />
     <xacro:arg name="thread_priority" default="70" />
     <xacro:arg name="cpu_affinity" default="[2,3]" />
 

@@ -22,6 +22,14 @@ ros2 launch b_robotized_ur_demo moveit.launch.py ur_type:=ur3e
 ```
 ## Real robot
 
+### Robot type
+
+Use the `ur_type` of your robot in all steps below, for example `ur7e` for a UR7e.
+The hardware component has the same name.
+
+Set `sync_to_hardware` of the `joint_trajectory_controller` in `config/scenario_controllers.yaml` to the `ur_type`.
+Copy the file to the ctrlX CORE as described in [2.5 Configuring `ros2_control` controllers](../../docs/SETUP_COMMMISSIONING.md#25-configuring-ros2_control-controllers).
+
 ### Step 1: Launch the Robot Description
 
 In a separate terminal, publish the description with the robot type you require.
@@ -33,7 +41,7 @@ ros2 topic echo --once --timeout 30 /b_controlled_box_cm/ctrlx/runtime_config_di
     | head -n 1 \
     | awk -F 'data: ' '{print $2}' \
     | xargs -I DIR ros2 launch b_robotized_ur_demo description.launch.xml \
-        ur_type:=ur3e \
+        ur_type:=<ur_type> \
         runtime_config_dir:=DIR \
         robot_ip:=your-robot-ip
 ```
@@ -51,7 +59,7 @@ Now you should see on the activity topic your component in the `unconfigured` st
 In third terminal activate the hardware interface. For this, make sure you're in the `scripts/` directory.
 
 ```bash
-./activate_hardware.sh
+./activate_hardware.sh <ur_type>
 ```
    *As components are getting activated you will see new output on the `activity` topic.*
 
@@ -73,7 +81,7 @@ Then, activate controllers:
 Start path planning framework MoveIt2 and visualization software `rviz2` using:
 
 ```bash
-ros2 launch b_robotized_ur_demo moveit.launch.py ur_type:=ur3e
+ros2 launch b_robotized_ur_demo moveit.launch.py ur_type:=<ur_type>
 ```
 
 # Troubleshooting

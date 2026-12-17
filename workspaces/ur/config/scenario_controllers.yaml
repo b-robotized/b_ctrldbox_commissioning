@@ -45,8 +45,8 @@ joint_trajectory_controller:
     type: joint_trajectory_controller/JointTrajectoryController
     is_async: true
     async_parameters:
-      scheduling_policy: slave
-      slave_to_hardware: ur3e # Rename this to your ur version hardware interface name
+      scheduling_policy: self_paced
+      sync_to_hardware: ur3e # The ur_type of your robot (the hardware name), e.g. ur7e
       thread_priority: 70
       cpu_affinity: [2, 3] # cores 2 and 3 are real time
       thread_name: ros_ctrl_jtc

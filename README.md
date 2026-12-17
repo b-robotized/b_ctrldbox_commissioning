@@ -49,26 +49,28 @@ The architecture consists of physical devices: the PC with ROS 2 high-level appl
 
 ### Supported hardware
 
-| Hardware                          |  Type       |  Status   |
-| :-------------------------------- | :---------: | :-------: |
-| **UR**                            | Robot       | ✅ |
-| **KUKA**                          | Robot       | ✅ |
-| **KASSOW**                        | Robot       | ✅ |
-| **FRANKA**                        | Robot       | ✅ |
-| **DOBOT**                         | Robot       | ✅ |
-| **Pssbl**                         | Robot       | ✅ |
-| **Fanuc**                         | Robot       | 🔬 |
-| **Yaskawa**                       | Robot       | 🚧 |
-| **Ethercat Master (CtrlX App)**   | Robot       | ✅ |
-| **OPCUA client**                  | Robot       | ✅ |
-| **Beckhoff ADS client**           | Robot       | 🔬 |
-| **Modbus server**                 | Robot       | 🔬 |
+| Hardware | Type | Interface / controller | Status | Since |
+| :--- | :---: | :--- | :---: | :---: |
+| [**UR**](https://www.universal-robots.com) | Robot | | ✅ | 1.1.0 |
+| [**KUKA**](https://www.kuka.com) | Robot | EKI + RSI | ✅ | 1.6.0 |
+| [**Kassow**](https://www.kassowrobots.com) | Robot | KORD | ✅ | 1.5.5 |
+| [**Franka**](https://franka.de) | Robot | | ✅ | 1.6.0 |
+| [**Pssbl**](https://pssbl.io) | Robot | | ✅ | 1.2.1 |
+| [**Yaskawa**](https://www.motoman.com/en-us/campaign/next) | Robot | MOTOMAN NEXT (YNX1000 controller with ACU) | ✅ | 2.0.0 |
+| [**Yaskawa**](https://www.yaskawa.eu.com/products/software/productdetail/product/motoplus-sdk_1681) | Robot | MotoPlus application (YRC1000 controllers) | 🚧 | – |
+| [**Kinova**](https://www.kinovarobotics.com) | Robot | | 🚧 | – |
+| [**DOBOT**](https://www.dobot-robots.com) | Robot | | 🔬 | – |
+| [**FANUC**](https://www.fanuc.eu) | Robot | | 🔬 | 1.6.0 |
+| [**OPC UA client**](https://opcfoundation.org) | Connectivity | | ✅ | 1.6.0 |
+| [**EtherCAT master**](https://www.ethercat.org) | Connectivity | ctrlX EtherCAT Master app | ✅ | 1.2.1 |
+| [**Modbus server**](https://www.modbus.org) | Connectivity | | 🔬 | – |
+| [**Beckhoff ADS client**](https://www.beckhoff.com) | Connectivity | | 🔬 | – |
 
 #### Legend:
 * **✅ Tested:** Fully tested and supported in production.
 * **🔬 Preliminary:** In development; basic functionality is confirmed in the lab.
-* **🚧 To Be Tested:** Planned for testing in this version but not yet validated.
-* **❌ Not Supported:** No support is available or planned for this version.
+* **🚧 On request:** Support is possible. Ask b»robotized.
+* **Since:** The first version of the b»controlled box apps with this hardware.
 
 # Getting started
 

@@ -49,26 +49,29 @@ The architecture consists of physical devices: the PC with ROS 2 high-level appl
 
 ### Supported hardware
 
-| Hardware                          |  Type       |  Status   |
-| :-------------------------------- | :---------: | :-------: |
-| **UR**                            | Robot       | ✅ |
-| **KUKA**                          | Robot       | ✅ |
-| **KASSOW**                        | Robot       | ✅ |
-| **FRANKA**                        | Robot       | ✅ |
-| **DOBOT**                         | Robot       | ✅ |
-| **Pssbl**                         | Robot       | ✅ |
-| **Fanuc**                         | Robot       | 🔬 |
-| **Yaskawa**                       | Robot       | 🚧 |
-| **Ethercat Master (CtrlX App)**   | Robot       | ✅ |
-| **OPCUA client**                  | Robot       | ✅ |
-| **Beckhoff ADS client**           | Robot       | 🔬 |
-| **Modbus server**                 | Robot       | 🔬 |
+| Hardware | Type | Interface / controller | Status | Since |
+| :--- | :---: | :--- | :---: | :---: |
+| **UR** | Robot | | ✅ | 1.1.0 |
+| **KUKA** | Robot | RSI | ✅ | 0.6.0 |
+| **KUKA** | Robot | EKI + RSI | ✅ | 1.6.0 |
+| **Kassow** | Robot | KORD | ✅ | 1.5.5 |
+| **Franka** | Robot | | ✅ | 1.6.0 |
+| **Pssbl** | Robot | | ✅ | – |
+| **Yaskawa** | Robot | MOTOMAN NEXT (YNX1000 controller with ACU) | ✅ | 2.0.0 |
+| **Yaskawa** | Robot | MotoPlus application (YRC1000 controllers) | 🚧 | – |
+| **Kinova** | Robot | | 🚧 | – |
+| **DOBOT** | Robot | | 🔬 | – |
+| **FANUC** | Robot | | 🔬 | 1.6.0 |
+| **OPC UA client** | Connectivity | | ✅ | 1.6.0 |
+| **EtherCAT master** | Connectivity | ctrlX EtherCAT Master app | ✅ | 1.2.1 |
+| **Modbus server** | Connectivity | | 🔬 | – |
+| **Beckhoff ADS client** | Connectivity | | 🔬 | – |
 
 #### Legend:
 * **✅ Tested:** Fully tested and supported in production.
 * **🔬 Preliminary:** In development; basic functionality is confirmed in the lab.
-* **🚧 To Be Tested:** Planned for testing in this version but not yet validated.
-* **❌ Not Supported:** No support is available or planned for this version.
+* **🚧 On request:** Support is possible. Ask b»robotized.
+* **Since:** The first version of the b»controlled box apps with this hardware.
 
 # Getting started
 

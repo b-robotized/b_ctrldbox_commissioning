@@ -33,9 +33,19 @@ The architecture consists of physical devices: the PC with ROS 2 high-level appl
 
 ### `b»controlled box` compatibility
 
-| `b»controlled box`         |  ROS 2 Version         |  `CtrlX RT SDK`         |
-| :------------------------- | :--------------------: | :---------------------: |
-| **1.6.0 (Latest)**         |         Jazzy          |         3.6.3           |
+| `b»controlled box` | ctrlX OS (RT SDK) | ROS 2 | ROS 2 sync | Commissioning image |
+| :----------------- | :---------------: | :---: | :--------- | :------------------ |
+| **2.3.1 (latest)** | 4.x (4.6.2) | Jazzy | 16 November 2026 (`jazzy/2026-11-16`) | `2.3.1-jazzy` |
+| **2.3.1 (latest)** | 4.x (4.6.2) | Lyrical | 4 December 2026 (`lyrical/2026-12-04`) | `2.3.1-lyrical` |
+| **2.3.1 (latest)** | 3.x (3.6.3) | Jazzy | 16 November 2026 (`jazzy/2026-11-16`) | `2.3.1-jazzy` |
+| 2.3.0 | 4.x (4.6.2) | Jazzy | 16 November 2026 (`jazzy/2026-11-16`) | `2.3.0-4.x` |
+| 2.3.0 | 4.x (4.6.2) | Lyrical | 4 December 2026 (`lyrical/2026-12-04`) | none |
+| 1.6.0 | 3.x (3.6.3) | Jazzy | | |
+
+* **ROS 2 sync:** the ROS 2 package versions of the release. The packages of a sync are in the apt snapshot `http://snapshots.ros.org/<distro>/<date>/ubuntu`, e.g. `http://snapshots.ros.org/jazzy/2026-11-16/ubuntu`.
+* **Same ROS 2 distribution:** the commissioning container and the b»controlled box apps on the ctrlX CORE must use the same ROS 2 distribution. See [ROS 2 Lyrical](docs/RUNNING_CONTAINERS.md#ros-2-lyrical).
+* **Other apps of 2.3.0 and 2.3.1:** b»controlled box UI 1.8.2, ROS 2 base `20261116-jazzy+1` / `20261204-lyrical+1`, Zenoh router 1.10.1. The RT app has a variant for ctrlX OS 4.x and one for 3.x; install the one of your ctrlX OS. The other apps are the same for both.
+* **Download:** all apps and the release notes are in the [releases of b-controlled-box-commissioning](https://code.b-robotized.com/b_public/b_products/b_controlled_box/b-controlled-box-commissioning/-/releases).
 
 
 ### Supported hardware

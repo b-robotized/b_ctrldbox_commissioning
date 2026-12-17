@@ -64,7 +64,7 @@ If encountering NTP connection issues, refer to [NTP server setup](./SETUP_NTP_S
   ```
   cp comissioning.env.example commissioning.env
   ```
-  * `ROBOT_TYPE`: Set to your robot model (e.g., `kuka`). Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`, `franka`.
+  * `ROBOT_TYPE`: Set to your robot model (e.g., `kuka`). Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`, `franka`, `yaskawa`.
 
   * `VERSION_TAG`: Image version tag. Leave it empty for `jazzy-latest` (newest ROS 2 Jazzy image). For ROS 2 Lyrical use `lyrical-latest`, see [ROS 2 Lyrical](RUNNING_CONTAINERS.md#ros-2-lyrical). It must match the version of the b»controlled box apps on the ctrlX CORE. You can also give the tag as argument: `./start.sh 2.3.0-jazzy`. After the first pull, `start.sh` pins the image in `VERSION_TAG` with its digest, so the version does not change by itself. See [Image tags](RUNNING_CONTAINERS.md#image-tags).
 

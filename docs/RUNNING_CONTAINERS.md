@@ -23,7 +23,7 @@ All configuration is done through a single `.env` file. Copy `comissioning.env.e
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `ROBOT_TYPE` | Yes | `ur` | Your robot. Sets the default container name and, with a private registry, the image name. The public image has the packages of all robots. Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`, `franka`. |
+| `ROBOT_TYPE` | Yes | `ur` | Your robot. Sets the default container name and, with a private registry, the image name. The public image has the packages of all robots. Supported: `ur`, `kuka`, `kassow`, `pssbl`, `dobot`, `fanuc`, `franka`, `yaskawa`. |
 | `VERSION_TAG` | No | `jazzy-latest` | Image version tag. `start.sh` pins a moving tag with its digest (`<tag>@sha256:<digest>`). It must match the version of the b»controlled box apps on the ctrlX CORE. The argument of `./start.sh` overrides it. See [Image tags](#image-tags). |
 | `HOST_NETWORK_INTERFACE` | Yes | _(empty)_ | The network interface on your PC connected to the `192.168.28.x` network. Use `ip addr` to find it. |
 | `CONTAINER_MACVLAN_IP` | Yes | `192.168.28.202` | Static IP assigned to the container on the macvlan network. |

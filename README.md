@@ -40,7 +40,6 @@ The architecture consists of physical devices: the PC with ROS 2 high-level appl
 | **2.3.1 (latest)** | 3.x (3.6.3) | Jazzy | 16 November 2026 (`jazzy/2026-11-16`) | `2.3.1-jazzy` |
 | 2.3.0 | 4.x (4.6.2) | Jazzy | 16 November 2026 (`jazzy/2026-11-16`) | `2.3.0-4.x` |
 | 2.3.0 | 4.x (4.6.2) | Lyrical | 4 December 2026 (`lyrical/2026-12-04`) | none |
-| 1.6.0 | 3.x (3.6.3) | Jazzy | | |
 
 * **ROS 2 sync:** the ROS 2 package versions of the release. The packages of a sync are in the apt snapshot `http://snapshots.ros.org/<distro>/<date>/ubuntu`, e.g. `http://snapshots.ros.org/jazzy/2026-11-16/ubuntu`.
 * **Same ROS 2 distribution:** the commissioning container and the b»controlled box apps on the ctrlX CORE must use the same ROS 2 distribution. See [ROS 2 Lyrical](docs/RUNNING_CONTAINERS.md#ros-2-lyrical).

@@ -51,21 +51,20 @@ The architecture consists of physical devices: the PC with ROS 2 high-level appl
 
 | Hardware | Type | Interface / controller | Status | Since |
 | :--- | :---: | :--- | :---: | :---: |
-| **UR** | Robot | | ✅ | 1.1.0 |
-| **KUKA** | Robot | RSI | ✅ | 0.6.0 |
-| **KUKA** | Robot | EKI + RSI | ✅ | 1.6.0 |
-| **Kassow** | Robot | KORD | ✅ | 1.5.5 |
-| **Franka** | Robot | | ✅ | 1.6.0 |
-| **Pssbl** | Robot | | ✅ | – |
-| **Yaskawa** | Robot | MOTOMAN NEXT (YNX1000 controller with ACU) | ✅ | 2.0.0 |
-| **Yaskawa** | Robot | MotoPlus application (YRC1000 controllers) | 🚧 | – |
-| **Kinova** | Robot | | 🚧 | – |
-| **DOBOT** | Robot | | 🔬 | – |
-| **FANUC** | Robot | | 🔬 | 1.6.0 |
-| **OPC UA client** | Connectivity | | ✅ | 1.6.0 |
-| **EtherCAT master** | Connectivity | ctrlX EtherCAT Master app | ✅ | 1.2.1 |
-| **Modbus server** | Connectivity | | 🔬 | – |
-| **Beckhoff ADS client** | Connectivity | | 🔬 | – |
+| [**UR**](https://www.universal-robots.com) | Robot | | ✅ | 1.1.0 |
+| [**KUKA**](https://www.kuka.com) | Robot | EKI + RSI | ✅ | 1.6.0 |
+| [**Kassow**](https://www.kassowrobots.com) | Robot | KORD | ✅ | 1.5.5 |
+| [**Franka**](https://franka.de) | Robot | | ✅ | 1.6.0 |
+| [**Pssbl**](https://pssbl.io) | Robot | | ✅ | 1.2.1 |
+| [**Yaskawa**](https://www.motoman.com/en-us/campaign/next) | Robot | MOTOMAN NEXT (YNX1000 controller with ACU) | ✅ | 2.0.0 |
+| [**Yaskawa**](https://www.yaskawa.eu.com/products/software/productdetail/product/motoplus-sdk_1681) | Robot | MotoPlus application (YRC1000 controllers) | 🚧 | – |
+| [**Kinova**](https://www.kinovarobotics.com) | Robot | | 🚧 | – |
+| [**DOBOT**](https://www.dobot-robots.com) | Robot | | 🔬 | – |
+| [**FANUC**](https://www.fanuc.eu) | Robot | | 🔬 | 1.6.0 |
+| [**OPC UA client**](https://opcfoundation.org) | Connectivity | | ✅ | 1.6.0 |
+| [**EtherCAT master**](https://www.ethercat.org) | Connectivity | ctrlX EtherCAT Master app | ✅ | 1.2.1 |
+| [**Modbus server**](https://www.modbus.org) | Connectivity | | 🔬 | – |
+| [**Beckhoff ADS client**](https://www.beckhoff.com) | Connectivity | | 🔬 | – |
 
 #### Legend:
 * **✅ Tested:** Fully tested and supported in production.

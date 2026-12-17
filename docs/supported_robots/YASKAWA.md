@@ -8,8 +8,8 @@ The rest of the manual assumes that you set up your ctrlX CORE to the [standard 
 
 ## Requirements
 
-- b»controlled box apps 2.3.0 or newer on the ctrlX CORE.
-- Commissioning image 2.3.0 or newer. It has the package `yaskawa_acu_bringup`.
+- b»controlled box apps 2.3.2 or newer on the ctrlX CORE.
+- Commissioning image 2.3.2 or newer. It has the package `yaskawa_acu_bringup` with the arguments `ip_address` and `port`.
 
 ## Connection
 

@@ -6,6 +6,11 @@ Only the Yaskawa MOTOMAN NHC12 with the NEXT ACU controller is supported now.
 
 The rest of the manual assumes that you set up your ctrlX CORE to the [standard setup for the b»controlled box App](../SETUP_CTRLX.md).
 
+## Requirements
+
+- b»controlled box apps 2.3.0 or newer on the ctrlX CORE.
+- Commissioning image 2.3.0 or newer. It has the package `yaskawa_acu_bringup`.
+
 ## Connection
 
 The b»controlled box connects to the ACU controller with gRPC.
@@ -35,20 +40,21 @@ The full procedure is in [`workspaces/yaskawa/LAUNCH.md`](../../workspaces/yaska
 
 1. Optional: start the zenoh router.
 2. Monitor `/b_controlled_box_cm/activity`.
-3. Start the controller manager `b_controlled_box_cm` on the ctrlX CORE.
+3. Make sure that the controller manager `b_controlled_box_cm` runs on the ctrlX CORE.
 4. Launch the bringup.
 
    ```bash
    ros2 launch yaskawa_acu_bringup yaskawa_acu_bringup.launch.xml
    ```
 
-5. Set foreman to the `active` profile. Foreman activates the hardware and the controllers.
+5. Set the ctrlX CORE to OPERATIONAL mode.
+6. Set foreman to the `active` profile. Foreman activates the hardware and the controllers.
 
    ```bash
    ros2 action send_goal --feedback /foreman/set_profile foreman_msgs/action/SetProfile "{profile: 'active'}"
    ```
 
-6. Launch MoveIt.
+7. Launch MoveIt.
 
    ```bash
    ros2 launch yaskawa_acu_bringup yaskawa_acu_moveit.launch.xml

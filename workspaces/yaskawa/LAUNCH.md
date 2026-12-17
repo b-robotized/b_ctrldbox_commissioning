@@ -24,7 +24,7 @@ The mock launch file runs its own controller manager. Foreman activates the cont
 
 ## Real hardware
 
-On the real robot, the controller manager runs on the RT PC with the name `b_controlled_box_cm`. The bringup launch file does not run it.
+On the real robot, the controller manager runs on the ctrlX CORE with the name `b_controlled_box_cm`. The bringup launch file does not run it.
 
 ### Step 0: Run the zenoh router (optional)
 
@@ -44,9 +44,9 @@ In one terminal, show the `activity` topic to observe the state of the system:
 ros2 topic echo /b_controlled_box_cm/activity
 ```
 
-### Step 2: Run the controller manager
+### Step 2: Check the controller manager
 
-Run the controller manager on the RT PC. Wait until it runs.
+Make sure that the b»controlled box app runs on the ctrlX CORE. The controller manager `b_controlled_box_cm` starts with it.
 
 ### Step 3: Launch the bringup
 

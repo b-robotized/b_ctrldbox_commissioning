@@ -56,7 +56,11 @@ This command publishes the robot description. It launches the controller spawner
 ros2 launch yaskawa_acu_bringup yaskawa_acu_bringup.launch.xml
 ```
 
-The robot IP address and port are the defaults in `yaskawa_acu_bringup/launch/yaskawa_acu_description.launch.xml` (`192.168.1.253`, `50300`). Change them there.
+The default IP address of the robot is `192.168.1.253` and the default port is `50300`. To change them, add the arguments `ip_address` and `port`:
+
+```bash
+ros2 launch yaskawa_acu_bringup yaskawa_acu_bringup.launch.xml ip_address:=<IP-ADDRESS> port:=<PORT>
+```
 
 ### Step 4: Set ctrlX to OPERATIONAL mode
 

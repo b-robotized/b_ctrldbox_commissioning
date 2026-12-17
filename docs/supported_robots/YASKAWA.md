@@ -18,7 +18,11 @@ The b»controlled box connects to the ACU controller with gRPC.
 - Default address: `192.168.1.253`
 - Default port: `50300`
 
-To change them, edit `yaskawa_acu_bringup/launch/yaskawa_acu_description.launch.xml`.
+To change them, give the arguments `ip_address` and `port` to the bringup launch file:
+
+```bash
+ros2 launch yaskawa_acu_bringup yaskawa_acu_bringup.launch.xml ip_address:=192.168.1.253 port:=50300
+```
 
 ## Robot Controller Setup
 
@@ -31,7 +35,7 @@ The ACU control group (`group_no`, default `0`) must have the same number of axe
 
 ## Timing
 
-- Cycle: 250 Hz (4 ms). The hardware runs in async slave mode.
+- Cycle: 250 Hz (4 ms). The hardware runs asynchronously with the scheduling policy `self_paced`.
 - Command latency: approximately 40 ms (10 buffer slots × 4 ms).
 
 ## Startup

@@ -58,6 +58,7 @@ The architecture consists of physical devices: the PC with ROS 2 high-level appl
 | **DOBOT**                         | Robot       | ✅ |
 | **Pssbl**                         | Robot       | ✅ |
 | **Fanuc**                         | Robot       | 🔬 |
+| **Kinova**                        | Robot       | 🚧 |
 | **Yaskawa**                       | Robot       | 🚧 |
 | **Ethercat Master (CtrlX App)**   | Robot       | ✅ |
 | **OPCUA client**                  | Robot       | ✅ |
@@ -84,6 +85,7 @@ The process is divided into three main parts:
      * [**Pssbl**](docs/supported_robots/PSSBL.md)
      * [**FANUC**](docs/supported_robots/FANUC.md)
      * [**DOBOT**](docs/supported_robots/DOBOT.md)
+     * [**KINOVA**](docs/supported_robots/KINOVA.md)
      * [**YASKAWA**](docs/supported_robots/YASKAWA.md)
 3. setting up [**b»Controlled Box commissioning environment**](docs/SETUP_COMMMISSIONING.md)
 

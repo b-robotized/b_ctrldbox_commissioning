@@ -1,7 +1,10 @@
 # Kassow Robot Setup
 
-To controller Kassow robot with b»controlled box, you will need install KORD CBun v3.0.1.
-You can download it from the [KORD CBun release page here](https://gitlab.com/kassowrobots/kord-api/-/wikis/Master-CBun), copy it on an USB stick and plug it in the robot controller.
+To control a Kassow robot with b»controlled box, install the KORD CBun on the robot controller.
+b»controlled box supports the KORD CBun versions from 3.0.1 to 3.1.0.
+
+Download the CBun from the [KORD CBun page](https://gitlab.com/kassowrobots/kord-api/-/wikis/Master-FireFly-CBun), copy it to a USB stick and connect the stick to the robot controller.
+The page also lists the recommended robot software for each version.
 For details on installing CBun refer to the Kassow official documentation - nevertheless the process is also self explanatory - so you might just try by yourself 😃
 
 The rest of the manual assumes that you have setup your ctrlX CORE to the [standard setup for running b»controlled box App explained here](https://github.com/b-robotized/b_ctrldbox_commissioning/blob/docs/kassow_port_guide/docs/SETUP_CTRLX.md).
